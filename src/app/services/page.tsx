@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "HR consulting, staff augmentation, custom development, project management, and technical support from Valliams Technologies.",
+};
+
 export default function Services() {
   return (
     <main className="bg-white">

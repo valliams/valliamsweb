@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about Valliams Technologies — our mission, values, and the team behind AI-powered and custom software solutions.",
+};
+
 export default function About() {
   return (
     <main className="bg-white">

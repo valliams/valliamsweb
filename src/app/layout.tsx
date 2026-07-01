@@ -1,19 +1,47 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import logo from '../assets/images/logo.png'
 import Image from "next/image";
 import Link from "next/link";
+import MobileNav from "@/components/MobileNav";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://valliams.com";
 
 export const metadata: Metadata = {
-  title: "Valliams Technologies",
-  description: "Leading software company providing comprehensive HR services, client support, and custom project development across all technologies",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Valliams Technologies",
+    template: "%s | Valliams Technologies",
+  },
+  description:
+    "Leading software company providing comprehensive HR services, client support, and custom project development across all technologies",
   icons: {
-    icon: "/logo.png", // for default favicon
+    icon: "/logo.png",
     shortcut: "/logo.png",
     apple: "/logo.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "Valliams Technologies",
+    title: "Valliams Technologies",
+    description:
+      "AI-powered solutions, blockchain innovation, and custom software development for businesses ready to grow.",
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Valliams Technologies" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Valliams Technologies",
+    description:
+      "AI-powered solutions, blockchain innovation, and custom software development.",
+    images: ["/logo.png"],
   },
 };
 
@@ -33,7 +61,7 @@ export default function RootLayout({
                 <div className="flex-shrink-0 flex items-center group cursor-pointer">
                   {/* <div className="bg-gradient-to-br from-green-100 text-white p-3 rounded-xl mr-4 shadow-lg group-hover:shadow-green-500/25 transition-all duration-300 group-hover:scale-105"> */}
                     <div className= "p-3 mr-1">
-                    <Image className="h-12 w-12" src={logo} alt="Logo" />
+                    <Image className="h-12 w-12" src="/logo.png" alt="Valliams Technologies logo" width={48} height={48} priority />
                     </div>
                   {/* </div> */}
                   <div>
@@ -83,147 +111,10 @@ export default function RootLayout({
                 </div>
               </div>
 
-              {/* Mobile Menu Button */}
-              <div className="lg:hidden">
-                <button id="mobile-menu-button" className="text-gray-700 hover:text-green-600 hover:bg-green-50 p-3 rounded-xl transition-all duration-300">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
-              </div>
+              <MobileNav />
             </div>
           </div>
-
-          {/* Mobile Side Navigation Overlay */}
-          <div id="mobile-overlay" className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300"></div>
-          
-          {/* Mobile Side Navigation */}
-          <div id="mobile-sidebar" className="lg:hidden fixed top-0 left-0 h-full w-80 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
-            <div className="flex flex-col h-full">
-              {/* Sidebar Header */}
-              <div className="flex items-center justify-between p-6 border-b border-green-100 bg-gradient-to-r from-green-50 to-white">
-                <div className="flex items-center">
-                  <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-2 rounded-lg mr-3">
-                    <Image className="h-10 w-10" src={logo} alt="Logo" />
-                  </div>
-                  <div>
-                    <span className="text-lg font-black text-gray-900">Valliams</span>
-                    <div className="flex items-center -mt-1">
-                      <span className="text-xs text-green-600 font-bold">Technologies</span>
-                      <div className="ml-2 px-1.5 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">2025</div>
-                    </div>
-                  </div>
-                </div>
-                <button id="close-sidebar" className="text-gray-500 hover:text-gray-700 transition-colors duration-200">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Navigation Links */}
-              <div className="flex-1 px-6 py-6 space-y-2">
-                <Link href="/" className="flex items-center text-gray-700 hover:text-green-600 hover:bg-green-50 px-4 py-4 rounded-xl text-base font-semibold transition-all duration-300 group">
-                  <svg className="h-5 w-5 mr-3 text-gray-400 group-hover:text-green-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                  </svg>
-                  Home
-                </Link>
-                
-                <Link href="/services" className="flex items-center text-gray-700 hover:text-green-600 hover:bg-green-50 px-4 py-4 rounded-xl text-base font-semibold transition-all duration-300 group">
-                  <svg className="h-5 w-5 mr-3 text-gray-400 group-hover:text-green-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8z" />
-                  </svg>
-                  Services
-                </Link>
-                
-                <Link href="/mvp" className="flex items-center text-gray-700 hover:text-green-600 hover:bg-green-50 px-4 py-4 rounded-xl text-base font-semibold transition-all duration-300 group">
-                  <svg className="h-5 w-5 mr-3 text-gray-400 group-hover:text-green-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                  <span className="flex items-center justify-between w-full">
-                    Quick MVP
-                    <div className="ml-2 px-2 py-0.5 bg-red-100 text-red-600 text-xs font-bold rounded-full">HOT</div>
-                  </span>
-                </Link>
-                
-                <Link href="/about" className="flex items-center text-gray-700 hover:text-green-600 hover:bg-green-50 px-4 py-4 rounded-xl text-base font-semibold transition-all duration-300 group">
-                  <svg className="h-5 w-5 mr-3 text-gray-400 group-hover:text-green-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  About
-                </Link>
-                
-                <Link href="/contact" className="flex items-center text-gray-700 hover:text-green-600 hover:bg-green-50 px-4 py-4 rounded-xl text-base font-semibold transition-all duration-300 group">
-                  <svg className="h-5 w-5 mr-3 text-gray-400 group-hover:text-green-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  Contact
-                </Link>
-              </div>
-
-              {/* CTA Button & Contact Info */}
-              <div className="p-6 border-t border-gray-100">
-                <Link href="/mvp" className="block bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-4 rounded-xl text-center font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 mb-4">
-                  <span className="flex items-center justify-center">
-                    <svg className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Get Started Today
-                  </span>
-                </Link>
-                
-                {/* Contact Info */}
-                <div className="text-center">
-                  <div className="text-sm text-gray-500 mb-2">Need help? Contact us:</div>
-                  <div className="text-sm font-medium text-green-600">+1 (555) 123-4567</div>
-                  <div className="text-sm text-gray-600">info@valliams.com</div>
-                </div>
-              </div>
-                        </div>
-          </div>
         </nav>
-
-        <script dangerouslySetInnerHTML={{
-          __html: `
-            document.addEventListener('DOMContentLoaded', function() {
-              const mobileMenuButton = document.getElementById('mobile-menu-button');
-              const mobileOverlay = document.getElementById('mobile-overlay');
-              const mobileSidebar = document.getElementById('mobile-sidebar');
-              const closeSidebar = document.getElementById('close-sidebar');
-              
-              function openSidebar() {
-                mobileOverlay?.classList.remove('hidden');
-                mobileSidebar?.classList.remove('-translate-x-full');
-                document.body.style.overflow = 'hidden';
-              }
-              
-              function closeSidebarFunc() {
-                mobileOverlay?.classList.add('hidden');
-                mobileSidebar?.classList.add('-translate-x-full');
-                document.body.style.overflow = '';
-              }
-              
-              if (mobileMenuButton) {
-                mobileMenuButton.addEventListener('click', openSidebar);
-              }
-              
-              if (closeSidebar) {
-                closeSidebar.addEventListener('click', closeSidebarFunc);
-              }
-              
-              if (mobileOverlay) {
-                mobileOverlay.addEventListener('click', closeSidebarFunc);
-              }
-              
-              // Close sidebar when clicking a navigation link
-              const sidebarLinks = mobileSidebar?.querySelectorAll('a[href^="/"]');
-              sidebarLinks?.forEach(link => {
-                link.addEventListener('click', closeSidebarFunc);
-              });
-            });
-          `
-        }} />
         <main className="min-h-screen">
         {children}
         </main>
@@ -233,7 +124,7 @@ export default function RootLayout({
               <div className="lg:col-span-2">
                 <div className="flex items-end mb-4">
                   <div className="p-2 rounded-lg">
-                    <Image className="h-10 w-10" src={logo} alt="Logo" />
+                    <Image className="h-10 w-10" src="/logo.png" alt="Valliams Technologies logo" width={40} height={40} />
                   </div>
               <div>
                     <span className="text-xl font-bold">Valliams Technologies</span>
