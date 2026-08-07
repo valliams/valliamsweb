@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Quick MVP",
+  title: "MVP packages",
   description:
-    "Launch your MVP in weeks with Valliams Technologies. Affordable starter, startup, and enterprise packages.",
+    "Launch an MVP in 2–6 weeks with Valliams Technologies. Clear packages for startups and growing businesses.",
 };
 
 export default function MVPLayout({

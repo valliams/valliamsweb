@@ -1,81 +1,43 @@
 # LinkedIn — Valliams Technologies
 
-Copy these into your LinkedIn **Company Page**. Website content is driven by `src/lib/company.ts`.
+**Company page:** [https://www.linkedin.com/company/valliams-corporation/](https://www.linkedin.com/company/valliams-corporation/)
 
-## Headline / Tagline
+Site copy: `src/lib/company.ts`.
+
+## Headline
 
 ```
-Custom software · AI/ML · Quick MVPs · HR talent — built for startups & growing businesses | Chennai
+Build the product. Launch the MVP. Ship with speed. | Custom software + MVP packages | Chennai
 ```
 
 ## About
 
 ```
-Valliams Technologies is a software company founded in 2026 and based in Chennai, Tamil Nadu, India. We help founders and businesses turn ideas into real products — with modern technology, clear communication, and delivery you can rely on.
+Valliams Technologies builds custom software and productized MVP packages for startups and growing businesses.
 
-We work with startups, SMEs, and growing teams who need products that launch, scale, and support the business.
+Founded 2026 in Chennai, Tamil Nadu, India. Free consultation. Response within 24 hours.
 
-What we deliver
-• Custom software development — web apps, business systems, and product engineering
-• Web development — React, Next.js, Node.js; e-commerce and PWAs
-• Mobile app development — React Native, Flutter, and native iOS/Android
-• AI & machine learning — chatbots, predictive analytics, computer vision, automation
-• Blockchain & Web3 — when your product needs secure, decentralized capabilities
-• Cloud-ready builds — AWS, Google Cloud, Microsoft Azure
-• Quick MVP packages — go from idea to working product in 2–6 weeks
-• HR consulting & staff augmentation — skilled talent for your tech stack
-• Project management & technical support — including dedicated client support
-
-MVP, built for speed
-Validating an idea? Our focused MVP packages are designed for founders who need to launch fast, keep budgets under control, and get real user feedback — without months of unnecessary scope.
+Two ways to ship
+• Custom software — web, mobile, and product systems with clear ownership
+• Quick MVPs — fixed-timeline packages to go from idea to pilot (2–6 weeks)
 
 How we work
-1. You share your goals (we respond within 24 hours)
+1. Share your goals — we respond within 24 hours
 2. Free consultation and initial estimate
-3. Clear proposal with timeline, deliverables, and pricing
-4. Kickoff with regular updates and transparent delivery
+3. Clear proposal with timeline and pricing
+4. Kickoff with regular updates and reliable delivery
 
-Why teams choose Valliams
-• Fast turnaround without cutting quality
-• Competitive, transparent pricing
-• Modern stack: AI, cloud, web, and mobile
-• Client-first approach — we grow with your business
-
-Get in touch
-Website: https://valliams.com
 Email: info@valliams.com
-Phone / WhatsApp: +91 6383992292
-Location: Chennai, Tamil Nadu, India – 603103
-
-Message us for a free consultation — let’s build something that ships.
-
-#SoftwareDevelopment #MVP #WebDevelopment #MobileApps #ArtificialIntelligence #ChennaiTech #Startups #StaffAugmentation
+Phone: +91 9445975772
 ```
 
-## Specialties (one per line)
+## Specialties
 
 ```
 Custom Software Development
-Web Development (React, Next.js, Node.js)
-Mobile App Development (React Native, Flutter)
-AI & Machine Learning
-Blockchain & Web3
 MVP Development
-Cloud Solutions (AWS, Azure, Google Cloud)
+Web Development
+Mobile App Development
 Staff Augmentation
-HR Consulting
-IT Consulting
-E-commerce Development
 Technical Support
 ```
-
-## Company details
-
-| Field | Value |
-|--------|--------|
-| Industry | Information Technology & Services |
-| Company size | (set to your actual size) |
-| Company type | Privately Held |
-| Founded | 2026 |
-| Headquarters | Chennai, Tamil Nadu, India |
-| Website | Your live production URL |

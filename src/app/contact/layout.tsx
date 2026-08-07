@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Free consultation with Valliams Technologies. Response within 24 hours. Custom software, MVPs, AI, and staff augmentation — Chennai, India.",
+    "Book a free consultation with Valliams Technologies. Custom software or MVP packages. Response within 24 hours. Chennai, India.",
 };
 
 export default function ContactLayout({
