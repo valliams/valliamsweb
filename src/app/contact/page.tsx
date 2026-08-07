@@ -70,7 +70,7 @@ export default function Contact() {
               Contact <span className="bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Us</span>
             </h1>
             <p className="max-w-3xl mx-auto text-xl md:text-2xl text-gray-600 leading-relaxed">
-              Ready to start your project? Let&apos;s discuss how we can help bring your ideas to life
+              Free consultation · Response within 24 hours · MVPs in 2–6 weeks. Tell us about your project and we&apos;ll help you ship it.
             </p>
           </div>
         </div>

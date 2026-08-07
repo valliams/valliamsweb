@@ -4,6 +4,7 @@ import "./globals.css";
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import { company } from "@/lib/company";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,11 +17,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Valliams Technologies",
-    template: "%s | Valliams Technologies",
+    default: company.name,
+    template: `%s | ${company.name}`,
   },
-  description:
-    "Leading software company providing comprehensive HR services, client support, and custom project development across all technologies",
+  description: company.description,
+  keywords: [...company.specialties],
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -30,17 +31,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "Valliams Technologies",
-    title: "Valliams Technologies",
-    description:
-      "AI-powered solutions, blockchain innovation, and custom software development for businesses ready to grow.",
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Valliams Technologies" }],
+    siteName: company.name,
+    title: company.name,
+    description: company.tagline,
+    images: [
+      { url: "/logo.png", width: 512, height: 512, alt: company.name },
+    ],
   },
   twitter: {
     card: "summary",
-    title: "Valliams Technologies",
-    description:
-      "AI-powered solutions, blockchain innovation, and custom software development.",
+    title: company.name,
+    description: company.description,
     images: ["/logo.png"],
   },
 };
@@ -87,7 +88,7 @@ export default function RootLayout({
                 <Link href="/mvp" className="group relative text-gray-700 hover:text-green-600 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-green-50">
                   <span className="relative z-10 flex items-center">
                     Quick MVP
-                    <div className="ml-2 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">HOT</div>
+                    {/* <div className="ml-2 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">HOT</div> */}
                   </span>
                   <div className="absolute inset-0 bg-gradient-to-r from-green-500/0 to-green-500/0 group-hover:from-green-500/5 group-hover:to-green-500/10 rounded-xl transition-all duration-300"></div>
                 </Link>
@@ -131,7 +132,7 @@ export default function RootLayout({
                   </div>
                 </div>
                 <p className="text-gray-300 mb-4 max-w-md">
-                  Leading software company providing comprehensive HR services, expert client support, and cutting-edge project development across all modern technologies.
+                  Custom software, AI solutions, mobile apps, and quick MVPs in {company.mvpTimeline} for startups and growing businesses. Chennai-based technology partner.
                 </p>
                 <div className="flex space-x-4">
                   <a href="#" className="text-gray-400 hover:text-green-400 transition-colors">

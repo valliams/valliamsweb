@@ -1,230 +1,376 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { company } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description:
-    "Learn about Valliams Technologies — our mission, values, and the team behind AI-powered and custom software solutions.",
+  description: company.description,
+  openGraph: {
+    title: `About ${company.name}`,
+    description: company.description,
+  },
 };
 
 export default function About() {
   return (
     <main className="bg-white">
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="relative bg-gradient-to-br from-white via-green-50 to-white overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-red-500/5"></div>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-red-500/5" />
         <div className="relative max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8">
           <div className="text-center">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-green-100 text-green-800 text-sm font-medium mb-6">
+              Founded in {company.founded} · {company.location.city},{" "}
+              {company.location.country}
+            </div>
             <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-6">
-              About <span className="bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Valliams</span>
+              About{" "}
+              <span className="bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">
+                Valliams
+              </span>
             </h1>
             <p className="max-w-3xl mx-auto text-xl md:text-2xl text-gray-600 leading-relaxed">
-              Pioneering the future of technology solutions since 2026 with comprehensive HR services and cutting-edge software development
+              {company.tagline}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Company Story */}
+      {/* Story + Mission */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-green-100 text-green-800 text-sm font-medium mb-6">
-                <svg className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Founded in 2026
-              </div>
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Our <span className="text-green-600">Journey</span>
+                Who we{" "}
+                <span className="text-green-600">are</span>
               </h2>
               <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-                Founded in 2026, Valliams Technologies emerged from a vision to bridge the gap between innovative technology and business growth. As a fresh, dynamic software company, we focus on delivering high-quality solutions that help businesses thrive in the digital age.
+                {company.name} is a software company founded in{" "}
+                {company.founded} and based in {company.location.full}. We help
+                founders and businesses turn ideas into real products — with
+                modern technology, clear communication, and delivery you can
+                rely on.
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Our passionate team combines expertise in modern technology and business strategy to provide three core services: custom software development using cutting-edge technologies, comprehensive HR solutions and staff augmentation, and dedicated 24/7 client support. We&apos;re here to grow alongside your business.
+                We work with{" "}
+                <span className="font-semibold text-gray-800">
+                  {company.audience}
+                </span>
               </p>
-              <div className="flex items-center space-x-8">
+              <div className="flex flex-wrap gap-8">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600">2026</div>
+                  <div className="text-3xl font-bold text-green-600">
+                    {company.founded}
+                  </div>
                   <div className="text-gray-600">Founded</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600">∞</div>
-                  <div className="text-gray-600">Possibilities</div>
+                  <div className="text-3xl font-bold text-green-600">
+                    {company.mvpTimeline}
+                  </div>
+                  <div className="text-gray-600">MVP delivery</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600">100%</div>
-                  <div className="text-gray-600">Dedicated</div>
+                  <div className="text-3xl font-bold text-green-600">24h</div>
+                  <div className="text-gray-600">Response SLA</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600">Free</div>
+                  <div className="text-gray-600">Consultation</div>
                 </div>
               </div>
             </div>
-            
+
             <div className="bg-gradient-to-br from-green-50 to-white rounded-3xl p-10 border border-green-100">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Our Mission</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Our Mission
+              </h3>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                To help businesses of all sizes leverage modern technology for growth through custom software development, strategic HR solutions, and dedicated support that makes a real difference.
+                {company.mission}
               </p>
-              
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Our Vision</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Our Vision
+              </h3>
               <p className="text-lg text-gray-600 leading-relaxed">
-                To become a trusted technology partner that businesses can rely on for innovative solutions, quality service, and genuine care for their success in the digital world.
+                {company.vision}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Values */}
+      {/* What we deliver */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-              Our Core <span className="text-green-600">Values</span>
+              What we{" "}
+              <span className="text-green-600">deliver</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              The principles that guide everything we do at Valliams Technologies
+              End-to-end technology and talent services — from first prototype
+              to production support
             </p>
           </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {company.offers.map((offer) => (
+              <div
+                key={offer.title}
+                className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300"
+              >
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  {offer.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed">{offer.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      {/* MVP highlight */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-gray-900 to-black rounded-3xl p-10 md:p-14">
+            <div className="max-w-3xl">
+              <p className="text-green-400 font-semibold mb-3 tracking-wide">
+                MVP, BUILT FOR SPEED
+              </p>
+              <h2 className="text-3xl md:text-4xl font-black text-white mb-6">
+                Validate your idea in {company.mvpTimeline}
+              </h2>
+              <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+                Our focused MVP packages are designed for founders who need to
+                launch fast, keep budgets under control, and get real user
+                feedback — without months of unnecessary scope.
+              </p>
+              <Link
+                href="/mvp"
+                className="inline-flex items-center bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-colors duration-200"
+              >
+                View MVP packages
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tech stack */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+              Technologies we{" "}
+              <span className="text-green-600">build with</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              A modern stack for products that are fast to ship and ready to
+              scale
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {company.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-gray-800 font-semibold shadow-sm"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          <p className="text-center text-sm text-gray-500 mt-8 max-w-2xl mx-auto">
+            We design systems that run well on major cloud platforms — we build
+            on them; they are not presented as branded partnerships.
+          </p>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+              How we{" "}
+              <span className="text-green-600">work</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              A simple process with free consultation and response within{" "}
+              {company.responseSla.toLowerCase()}
+            </p>
+          </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {/* Innovation */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-16 w-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6">
-                <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
+            {company.process.map((item) => (
+              <div key={item.step} className="text-center">
+                <div className="h-16 w-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <span className="text-2xl font-bold text-white">
+                    {item.step}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-gray-600">{item.detail}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Innovation</h3>
-              <p className="text-gray-600">
-                Constantly pushing boundaries with cutting-edge technologies and creative solutions to stay ahead of industry trends.
-              </p>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Excellence */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-16 w-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mb-6">
-                <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+      {/* Why choose us */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+              Why teams choose{" "}
+              <span className="text-green-600">Valliams</span>
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+            {company.whyUs.map((reason) => (
+              <div
+                key={reason}
+                className="flex items-start gap-4 bg-white rounded-2xl p-6 border border-gray-100"
+              >
+                <div className="mt-1 h-6 w-6 shrink-0 rounded-full bg-green-100 flex items-center justify-center">
+                  <svg
+                    className="h-4 w-4 text-green-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
+                </div>
+                <p className="text-lg text-gray-800 font-medium">{reason}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Excellence</h3>
-              <p className="text-gray-600">
-                Delivering exceptional quality in every project, service, and interaction with unwavering attention to detail.
-              </p>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Integrity */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-16 w-16 bg-gradient-to-br from-gray-600 to-gray-700 rounded-2xl flex items-center justify-center mb-6">
-                <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
+      {/* Values */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+              Our core{" "}
+              <span className="text-green-600">values</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              The principles that guide how we build and partner with clients
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Innovation",
+                body: "Practical use of modern tech — AI, cloud, and solid product engineering — without unnecessary complexity.",
+                color: "from-green-500 to-green-600",
+              },
+              {
+                title: "Excellence",
+                body: "Quality delivery in every project, clear communication, and attention to detail from kickoff to launch.",
+                color: "from-red-500 to-red-600",
+              },
+              {
+                title: "Integrity",
+                body: "Transparent timelines and pricing. We only claim what we can deliver.",
+                color: "from-gray-600 to-gray-700",
+              },
+              {
+                title: "Collaboration",
+                body: "We work as an extension of your team — shared goals, regular updates, long-term partnership.",
+                color: "from-blue-500 to-blue-600",
+              },
+            ].map((value) => (
+              <div
+                key={value.title}
+                className="bg-gray-50 rounded-2xl p-8 border border-gray-100"
+              >
+                <div
+                  className={`h-14 w-14 bg-gradient-to-br ${value.color} rounded-2xl mb-6`}
+                />
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  {value.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed">{value.body}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Integrity</h3>
-              <p className="text-gray-600">
-                Building trust through transparency, honesty, and ethical practices in all our business relationships.
-              </p>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Collaboration */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-16 w-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
-                <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Collaboration</h3>
-              <p className="text-gray-600">
-                Fostering teamwork and partnership with clients to achieve shared goals and mutual success.
+      {/* Contact strip */}
+      <section className="py-16 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 md:grid-cols-3 text-center md:text-left">
+            <div>
+              <p className="text-sm font-semibold text-green-600 mb-1">
+                Email
+              </p>
+              <a
+                href={`mailto:${company.contact.email}`}
+                className="text-lg font-medium text-gray-900 hover:text-green-600"
+              >
+                {company.contact.email}
+              </a>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-green-600 mb-1">
+                Phone / WhatsApp
+              </p>
+              <a
+                href={`tel:${company.contact.phone.replace(/\s/g, "")}`}
+                className="text-lg font-medium text-gray-900 hover:text-green-600"
+              >
+                {company.contact.phoneDisplay}
+              </a>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-green-600 mb-1">
+                Location
+              </p>
+              <p className="text-lg font-medium text-gray-900">
+                {company.location.full}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Leadership Team */}
-      {/* <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-              Leadership <span className="text-green-600">Team</span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Meet the visionary leaders driving Valliams Technologies forward
-            </p>
-          </div>
-
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
-            <div className="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-32 w-32 bg-gradient-to-br from-green-500 to-green-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-105 transition-transform duration-300">
-                <span className="text-3xl font-bold text-white">AV</span>
-              </div>
-              <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Alex Valliams</h3>
-                <p className="text-green-600 font-semibold mb-4">CEO & Founder</p>
-                <p className="text-gray-600 leading-relaxed">
-                  Visionary leader with 15+ years in technology and HR solutions. Alex founded Valliams to bridge the gap between innovative technology and effective talent management, driving the company's mission of comprehensive business transformation.
-                </p>
-              </div>
-            </div>
-
-            <div className="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-32 w-32 bg-gradient-to-br from-red-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-105 transition-transform duration-300">
-                <span className="text-3xl font-bold text-white">SK</span>
-              </div>
-              <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Sarah Kim</h3>
-                <p className="text-red-600 font-semibold mb-4">Chief Technology Officer</p>
-                <p className="text-gray-600 leading-relaxed">
-                  Technology architect with expertise in full-stack development, cloud solutions, and emerging technologies. Sarah leads our technical strategy and ensures delivery of cutting-edge software solutions across all platforms.
-                </p>
-              </div>
-            </div>
-
-            <div className="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="h-32 w-32 bg-gradient-to-br from-gray-600 to-gray-700 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-105 transition-transform duration-300">
-                <span className="text-3xl font-bold text-white">MR</span>
-              </div>
-              <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Michael Rodriguez</h3>
-                <p className="text-gray-700 font-semibold mb-4">Head of HR Services</p>
-                <p className="text-gray-600 leading-relaxed">
-                  HR strategist with global recruitment and talent management expertise. Michael oversees our comprehensive HR services, staff augmentation programs, and ensures exceptional talent placement for our clients worldwide.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
-      {/* Call to Action */}
+      {/* CTA */}
       <section className="py-20 bg-gradient-to-r from-green-500 to-green-700">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
-            Ready to Start Your Project?
+            Ready to build something that ships?
           </h2>
           <p className="text-xl text-green-100 mb-10 max-w-2xl mx-auto">
-            Let&apos;s work together to bring your ideas to life with modern technology solutions and dedicated support.
+            Free consultation. Response {company.responseSla.toLowerCase()}.
+            Tell us about your project and we&apos;ll help you take the next
+            step.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/mvp"
-              className="bg-white text-green-600 hover:bg-gray-100 px-10 py-4 rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+            <Link
+              href="/contact"
+              className="bg-white text-green-600 hover:bg-gray-100 px-10 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300"
             >
-              Start Your MVP
-            </a>
-            <a
-              href="/services"
+              Free consultation
+            </Link>
+            <Link
+              href="/mvp"
               className="border-2 border-white text-white hover:bg-white hover:text-green-600 px-10 py-4 rounded-xl text-lg font-semibold transition-all duration-300"
             >
-              Explore Our Services
-            </a>
+              Start your MVP
+            </Link>
           </div>
         </div>
       </section>
     </main>
-  )
-} 
+  );
+}
