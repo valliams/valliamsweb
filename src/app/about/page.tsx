@@ -20,7 +20,7 @@ export default function About() {
               About <span className="bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Valliams</span>
             </h1>
             <p className="max-w-3xl mx-auto text-xl md:text-2xl text-gray-600 leading-relaxed">
-              Pioneering the future of technology solutions since 2025 with comprehensive HR services and cutting-edge software development
+              Pioneering the future of technology solutions since 2026 with comprehensive HR services and cutting-edge software development
             </p>
           </div>
         </div>
@@ -35,20 +35,20 @@ export default function About() {
                 <svg className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Founded in 2025
+                Founded in 2026
               </div>
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Our <span className="text-green-600">Journey</span>
               </h2>
               <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-                Founded in 2025, Valliams Technologies emerged from a vision to bridge the gap between innovative technology and business growth. As a fresh, dynamic software company, we focus on delivering high-quality solutions that help businesses thrive in the digital age.
+                Founded in 2026, Valliams Technologies emerged from a vision to bridge the gap between innovative technology and business growth. As a fresh, dynamic software company, we focus on delivering high-quality solutions that help businesses thrive in the digital age.
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Our passionate team combines expertise in modern technology and business strategy to provide three core services: custom software development using cutting-edge technologies, comprehensive HR solutions and staff augmentation, and dedicated 24/7 client support. We&apos;re here to grow alongside your business.
               </p>
               <div className="flex items-center space-x-8">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600">2025</div>
+                  <div className="text-3xl font-bold text-green-600">2026</div>
                   <div className="text-gray-600">Founded</div>
                 </div>
                 <div className="text-center">

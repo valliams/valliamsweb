@@ -68,7 +68,7 @@ export default function RootLayout({
                     <span className="text-2xl font-black text-gray-900 tracking-tight">Valliams</span>
                     <div className="flex items-center -mt-1">
                       <span className="text-sm text-green-600 font-bold tracking-wide">Technologies</span>
-                      <div className="ml-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">2025</div>
+                      <div className="ml-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">2026</div>
                     </div>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function RootLayout({
 
             <div className="mt-12 pt-8 border-t border-gray-700 text-center">
               <p className="text-gray-400">
-                &copy; 2024 Valliams Technologies. All rights reserved. | 
+                &copy; 2026 Valliams Technologies. All rights reserved. | 
                 <span className="text-green-400"> Empowering businesses through technology and talent.</span>
               </p>
             </div>

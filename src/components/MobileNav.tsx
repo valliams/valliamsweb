@@ -95,7 +95,7 @@ export default function MobileNav() {
                     Technologies
                   </span>
                   <div className="ml-2 px-1.5 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">
-                    2025
+                    2026
                   </div>
                 </div>
               </div>

@@ -55,7 +55,7 @@ export default function Home() {
             {/* Company Promise */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               <div className="text-center">
-                <div className="text-4xl md:text-5xl font-black text-green-400 mb-2">2025</div>
+                <div className="text-4xl md:text-5xl font-black text-green-400 mb-2">2026</div>
                 <div className="text-gray-400 font-medium">FOUNDED</div>
               </div>
               <div className="text-center">

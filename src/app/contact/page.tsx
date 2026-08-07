@@ -157,7 +157,7 @@ export default function Contact() {
                     <div className="text-sm text-gray-600">Consultation</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">2025</div>
+                    <div className="text-2xl font-bold text-green-600">2026</div>
                     <div className="text-sm text-gray-600">Fresh Approach</div>
                   </div>
                   <div className="text-center">
